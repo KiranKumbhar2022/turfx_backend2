@@ -1,8 +1,10 @@
 
 from fastapi import FastAPI
-from app.database.database import engine, Base
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 
+from app.database.database import engine, Base
 from app.service.firebase_service import initialize_firebase
 
 from app.client.routes import auth_route
@@ -15,10 +17,25 @@ from app.admin.routes import admin_user_route
 from app.admin.routes import admin_auth_route
 from app.admin.routes import admin_booking_routes
 from app.owner.routes import owner_booking_route
+from app.payment_route import payment_router
+
 
 app = FastAPI(
     title="TurfX API",
     version="1.0.0"
+)
+
+# Upload directory (project_root/uploads)
+BASE_DIR = Path(__file__).resolve().parent.parent
+UPLOAD_DIR = BASE_DIR / "uploads"
+
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+# Serve uploaded images and documents
+app.mount(
+    "/uploads",
+    StaticFiles(directory=str(UPLOAD_DIR)),
+    name="uploads"
 )
 
 # CORS Configuration
@@ -43,6 +60,7 @@ app.include_router(admin_user_route.routes)
 app.include_router(admin_auth_route.routes)
 app.include_router(admin_booking_routes.routes)
 app.include_router(owner_booking_route.routes)
+app.include_router(payment_router.router)
 
 
 @app.get("/")

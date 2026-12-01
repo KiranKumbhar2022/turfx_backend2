@@ -11,3 +11,4 @@ email-validator
 python-dotenv
 psycopg[binary]
 passlib[bcrypt]
+razorpay

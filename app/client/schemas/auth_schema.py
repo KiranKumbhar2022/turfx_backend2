@@ -57,3 +57,15 @@ class UserResetPasswordRequest(BaseModel):
         min_length=6,
         max_length=128
     )
+
+
+class UserProfileResponse(BaseModel):
+    statusCode: int
+    message: str
+    response: UserResponse
+
+
+class UserProfileUpdateResponse(BaseModel):
+    statusCode: int
+    message: str
+    response: UserResponse
